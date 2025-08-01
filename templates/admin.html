@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin - Copa Renault</title>
+  <link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body>
+  <h1>Panel de Administración</h1>
+  <p><a href="/logout">Cerrar sesión</a></p>
+
+  <h2>Agregar producto a la cantina</h2>
+  <form method="POST" action="/admin/cantina">
+    <input type="text" name="item" placeholder="Producto" required>
+    <input type="number" name="precio" step="0.01" placeholder="Precio" required>
+    <input type="text" name="restricciones" placeholder="Restricciones">
+    <button type="submit">Agregar</button>
+  </form>
+
+  <h3>Productos actuales</h3>
+  <ul>
+    {% for c in cantina %}
+      <li>
+        {{ c.item }} - ${{ c.precio }} ({{ c.restricciones }})
+        <a href="/admin/eliminar/cantina/{{ c.id }}">Eliminar</a>
+      </li>
+    {% endfor %}
+  </ul>
+
+  <h2>Agregar partido al fixture</h2>
+  <form method="POST" action="/admin/fixture">
+    <input type="text" name="deporte" placeholder="Deporte" required>
+    <input type="text" name="genero" placeholder="Género" required>
+    <input type="text" name="equipo1" placeholder="Equipo 1" required>
+    <input type="text" name="equipo2" placeholder="Equipo 2" required>
+    <input type="text" name="fecha" placeholder="Fecha (ej: 25/06)" required>
+    <input type="text" name="hora" placeholder="Hora (ej: 10:00)" required>
+    <button type="submit">Agregar</button>
+  </form>
+
+  <h3>Partidos actuales</h3>
+  <ul>
+    {% for f in fixture %}
+      <li>
+        {{ f.deporte }} - {{ f.genero }}: {{ f.equipo1 }} vs {{ f.equipo2 }} ({{ f.fecha }} {{ f.hora }})
+        <a href="/admin/eliminar/fixture/{{ f.id }}">Eliminar</a>
+      </li>
+    {% endfor %}
+  </ul>
+
+  <h2>Registrar equipo</h2>
+  <form method="POST" action="/admin/equipo">
+    <input type="text" name="nombre" placeholder="Nombre del equipo" required>
+    <input type="text" name="deporte" placeholder="Deporte" required>
+    <textarea name="jugadores" placeholder="Jugadores separados por coma" required></textarea>
+    <button type="submit">Registrar</button>
+  </form>
+
+  <h3>Equipos registrados</h3>
+  <ul>
+    {% for e in equipos %}
+      <li>
+        <strong>{{ e.nombre }}</strong> - {{ e.deporte }}: {{ e.jugadores }}
+        <a href="/admin/eliminar/equipo/{{ e.id }}">Eliminar</a>
+      </li>
+    {% endfor %}
+  </ul>
+
+</body>
+</html>

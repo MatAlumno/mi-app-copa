@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Fixture</title>
+  <link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">🏁 Copa Renault</div>
+      <ul class="nav-links">
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/fixture">Fixture</a></li>
+        <li><a href="/equipos">Equipos</a></li>
+        <li><a href="/cantina">Cantina</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <h1>Fixture</h1>
+    {% for p in partidos %}
+      <p>{{ p.deporte }} ({{ p.genero }}): {{ p.equipo1 }} vs {{ p.equipo2 }} - {{ p.fecha }} {{ p.hora }}</p>
+    {% endfor %}
+  </main>
+</body>
+</html>

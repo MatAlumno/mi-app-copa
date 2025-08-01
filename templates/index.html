@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Inicio - Copa Renault</title>
+  <link rel="stylesheet" href="/static/estilos.css">
+</head>
+
+<body>
+  {% include "header.html" %}
+
+  <div class="hero">
+      <h1><span>Copa Renault</span><br>mamahuevo</h1>
+  </div>
+
+  <main>
+    <h1>Bienvenidos a la Copa Renault</h1>
+    <p>¡El evento deportivo más esperado del año escolar!</p>
+    <h2>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aspernatur autem soluta, ipsam rerum magnam asperiores
+      ea iure eum deserunt explicabo fugiat voluptas et. Doloribus asperiores eos omnis, soluta pariatur exercitationem?
+    </h2>
+    <h1>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aspernatur autem soluta, ipsam rerum magnam asperiores
+      ea iure eum deserunt explicabo fugiat voluptas et. Doloribus asperiores eos omnis, soluta pariatur exercitationem?
+    </h1>
+    <h2>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aspernatur autem soluta, ipsam rerum magnam asperiores
+      ea iure eum deserunt explicabo fugiat voluptas et. Doloribus asperiores eos omnis, soluta pariatur exercitationem?
+    </h2>
+    <h1>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aspernatur autem soluta, ipsam rerum magnam asperiores
+      ea iure eum deserunt explicabo fugiat voluptas et. Doloribus asperiores eos omnis, soluta pariatur exercitationem?
+    </h1>
+    <h2>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aspernatur autem soluta, ipsam rerum magnam asperiores
+      ea iure eum deserunt explicabo fugiat voluptas et. Doloribus asperiores eos omnis, soluta pariatur exercitationem?
+    </h2>
+    <h1>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aspernatur autem soluta, ipsam rerum magnam asperiores
+      ea iure eum deserunt explicabo fugiat voluptas et. Doloribus asperiores eos omnis, soluta pariatur exercitationem?
+    </h1>
+    <h2>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aspernatur autem soluta, ipsam rerum magnam asperiores
+      ea iure eum deserunt explicabo fugiat voluptas et. Doloribus asperiores eos omnis, soluta pariatur exercitationem?
+    </h2>
+    <h1>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aspernatur autem soluta, ipsam rerum magnam asperiores
+      ea iure eum deserunt explicabo fugiat voluptas et. Doloribus asperiores eos omnis, soluta pariatur exercitationem?
+    </h1>
+  </main>
+</body>
+
+<script src="https://code.jquery.com/jquery-1.9.1.js"></script>
+<script>
+  $(function () {
+    var $header = $(".main_h");
+    $(window).scroll(function () {
+      if ($(this).scrollTop() > 30) {
+        $header.addClass("sticky");
+      } else {
+        $header.removeClass("sticky");
+      }
+    });
+
+    $(".mobile-toggle").click(function () {
+      $("nav").toggleClass("open-nav");
+    });
+  });
+</script>
+
+</html>

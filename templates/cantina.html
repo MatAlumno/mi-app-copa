@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cantina</title>
+  <link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">🏁 Copa Renault</div>
+      <ul class="nav-links">
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/fixture">Fixture</a></li>
+        <li><a href="/equipos">Equipos</a></li>
+        <li><a href="/cantina">Cantina</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <h1>Menú de la Cantina</h1>
+    {% for c in items %}
+      <p>{{ c.item }} - ${{ c.precio }} ({{ c.restricciones }})</p>
+    {% endfor %}
+  </main>
+</body>
+</html>
